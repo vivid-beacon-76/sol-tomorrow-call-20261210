@@ -17,6 +17,11 @@ def build():
     assert 1 <= len(TEXT) <= MAX_LEN
     assert TEXT == TEXT.strip()
     assert TEXT.endswith("close.")
+    assert TEXT == (
+        "Tomorrow SOL prints $64.25: the $58.88 low held twice, "
+        "dip-buyers reload, shorts above $62.40 cover into them, "
+        "and the squeeze writes the close."
+    )
     return TEXT
 
 
