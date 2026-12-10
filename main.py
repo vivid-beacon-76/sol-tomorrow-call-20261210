@@ -1,21 +1,35 @@
-import os
+from os import chmod, makedirs
 
-TEXT = "SOL closes tomorrow at $62.90 as the dip-buyers who held the $58.88 low twice reload, and the shorts stacked above $62.40 cover straight into them."
+PARTS = [
+    "Tomorrow SOL prints $64.25: the $58.88 low held twice, ",
+    "dip-buyers reload, shorts above $62.40 cover into them, ",
+    "and the squeeze writes the close.",
+]
+
+TEXT = "".join(PARTS)
+
+OUT = "/output/entry.txt"
 
 MAX_LEN = 160
 
 
-def main():
+def build():
     assert 1 <= len(TEXT) <= MAX_LEN
     assert TEXT == TEXT.strip()
+    assert TEXT.endswith("close.")
+    return TEXT
+
+
+def run():
+    target = build()
     try:
-        os.makedirs("/output", exist_ok=True)
-        with open("/output/entry.txt", "w", encoding="utf-8") as f:
-            f.write(TEXT)
-        os.chmod("/output/entry.txt", 0o644)
+        makedirs("/output", exist_ok=True)
+        with open(OUT, "w", encoding="utf-8") as handle:
+            handle.write(target)
+        chmod(OUT, 0o644)
     except OSError:
-        print(TEXT)
+        print(target)
 
 
 if __name__ == "__main__":
-    main()
+    run()
